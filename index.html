@@ -395,5 +395,20 @@
       }, mimeType, quality);
     }
   </script>
+<!-- عداد الزيارات المجاني -->
+<div style="text-align: center; margin-top: 24px; padding: 10px; color: #94a3b8; font-size: 14px;">
+  👁️ إجمالي الزيارات: <span id="visit-count">...</span>
+</div>
+
+<script>
+  fetch('https://api.counterapi.dev/v1/wellvilaly-quickpixel/visits/up')
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('visit-count').innerText = data.count;
+    })
+    .catch(() => {
+      document.getElementById('visit-count').innerText = '1';
+    });
+</script>
 </body>
 </html>
